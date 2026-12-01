@@ -6,10 +6,8 @@ import kotlin.time.measureTimedValue
 /**
  * Reads lines from the given input txt file.
  */
-fun readInput(name: String) = File("src/inputs", "$name.txt").readLines()
-fun readTestInput(name: String) = File("src/inputs", "$name-test.txt").readLines()
-
-fun readInputAsInts(name: String) = File("src/inputs", "$name.txt").readLines().map { it.toInt() }
+fun readInput(name: String) = File("src/inputs/$name.txt").readLines()
+fun readTestInput(name: String) = File("src/inputs/$name-test.txt").readLines()
 
 fun <T : Any?> T.alsoLog(prefix: String = "${this!!::class.simpleName}", msg: (T) -> Any = { t: T -> "$t" }) = apply { println("[$prefix] ${msg(this)}") }
 
