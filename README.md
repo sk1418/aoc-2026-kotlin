@@ -5,6 +5,13 @@ Welcome to the Advent of Code[^aoc] Kotlin project created by [sk1418][github] u
 
 In this repository, sk1418 is about to provide solutions for the puzzles using [Kotlin][kotlin] language.
 
+To run every day's challenge:
+
+```bash
+./gradlew run -Dday=[day_number] 
+# E.g., ./gradlew run -Dday=07
+```
+
 If you're stuck with Kotlin-specific questions or anything related to this template, check out the following resources:
 
 - [Kotlin docs][docs]
