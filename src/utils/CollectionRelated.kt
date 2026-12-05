@@ -58,6 +58,35 @@ fun <T> List<T>.permutations(): List<List<T>> {
     return solutions
 }
 
+fun <T> List<T>.permutations(x: Int): List<List<T>> {
+    require(x in 0..this.size) { "x must be between 0 and ${this.size}" }
+    if (x == 0) return listOf(emptyList())
+
+    val result = mutableListOf<List<T>>()
+    val used = BooleanArray(this.size)
+    val current = ArrayList<T>(x)
+
+    fun backtrack() {
+        if (current.size == x) {
+            result.add(current.toList())
+            return
+        }
+        for (i in indices) {
+            if (used[i]) continue
+            used[i] = true
+            current.add(this[i])
+
+            backtrack()
+
+            current.removeAt(current.lastIndex)
+            used[i] = false
+        }
+    }
+
+    backtrack()
+    return result
+}
+
 //map
 class MutableNotNullMap<K, V>(private val map: MutableMap<K, V>) : MutableMap<K, V> by map {
     override operator fun get(key: K): V {
