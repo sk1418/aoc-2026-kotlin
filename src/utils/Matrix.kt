@@ -63,11 +63,13 @@ open class Matrix<T : Any>(val maxX: Int, val maxY: Int, open val points: Map<Po
         Right -> (((first + 1).takeIf { it <= maxX } ?: maxX) to second)
     }
 
-    protected fun Point.allAroundIn() =
-        listOf(
-            move(Up), move(Left), move(Down), move(Right),
-            move(Up).move(Left), move(Up).move(Right), move(Down).move(Left), move(Down).move(Right)
-        ).filter { it.validPoint() }
+    protected fun Point.allAroundIn(includeDiagonals: Boolean = false): List<Pair<Int, Int>> {
+        val allAround = mutableListOf(move(Up), move(Left), move(Down), move(Right))
+        if (includeDiagonals) {
+            allAround += listOf(move(Up).move(Left), move(Up).move(Right), move(Down).move(Left), move(Down).move(Right))
+        }
+        return allAround.filter { it.validPoint() }
+    }
 
     override fun toString(): String = buildString {
         append('\n')
